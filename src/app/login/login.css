@@ -1,0 +1,81 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f9ff, #bae6fd);
+  color: #0f172a;
+  font-family: 'Poppins', sans-serif;
+}
+* { box-sizing: border-box; }
+input, button { font-family: inherit; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: #fff;
+  color: #075985;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.15);
+}
+.logo { padding: 0.4rem 0.6rem; border-radius: 8px; background: #7dd3fc; color: #082f49; }
+.page { flex: 1; display: grid; place-items: center; padding: 1.5rem 1rem; }
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 2.5rem;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(14, 165, 233, 0.22);
+}
+h1 { margin: 0; text-align: center; font-size: 1.7rem; color: #075985; }
+.sub { margin: 0 0 0.75rem; text-align: center; font-size: 0.9rem; color: #64748b; }
+label { font-size: 0.85rem; font-weight: 500; }
+
+input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 0.95rem;
+}
+input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+}
+.password { position: relative; }
+.password input { padding-right: 4.5rem; }
+.password button {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  color: #0369a1;
+  cursor: pointer;
+}
+a { color: #0369a1; font-weight: 500; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.forgot { align-self: flex-end; font-size: 0.85rem; }
+
+.primary {
+  margin: 0.75rem 0;
+  padding: 0.85rem;
+  border: 0;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #082f49;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.primary:hover { background: #0ea5e9; }
+.card .sub:last-child { margin: 0; }

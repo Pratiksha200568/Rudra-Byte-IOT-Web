@@ -1,0 +1,29 @@
+<header class="topbar">
+  <span class="logo">RB</span>
+  Rudra Byte IoT
+</header>
+
+<main class="page">
+  <form class="card" (submit)="onSubmit($event, email.value, password.value)">
+    <h1>Welcome back</h1>
+    <p class="sub">Log in to manage your devices</p>
+
+    <label for="email">Email address</label>
+    <input #email id="email" type="email" placeholder="you@example.com" required />
+
+    <label for="password">Password</label>
+    <div class="password">
+      <input #password id="password" [type]="showPassword() ? 'text' : 'password'"
+             placeholder="Enter your password" required />
+      <button type="button" (click)="togglePassword()">
+        {{ showPassword() ? 'Hide' : 'Show' }}
+      </button>
+    </div>
+
+    <a class="forgot" routerLink="/forgot-password">Forgot password?</a>
+    <p class="sub" role="alert">{{ message() }}</p>
+    <button type="submit" class="primary">Log in</button>
+    <button type="button" class="primary" (click)="googleLogin()">Sign in with Google</button>
+    <p class="sub">Don't have an account? <a routerLink="/register">Sign up</a></p>
+  </form>
+</main>
