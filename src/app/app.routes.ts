@@ -1,4 +1,4 @@
-import { authGuard } from './auth.guard';
+
 import { Routes } from '@angular/router';
 
 import { Login } from './login/login' ;
@@ -12,5 +12,5 @@ export const routes: Routes = [
     { path:'login' , component: Login },
     { path:'register' , component: Register},
     { path:'forgot-password' , component: ForgotPassword},
-    { path:'home', component: Home, canActivate: [authGuard] }
+    { path:'home', component: Home}
 ];

@@ -1,22 +1,15 @@
-<header class="topbar">
-  <span class="logo">RB</span>
-  Rudra Byte IoT
-</header>
-
-<main class="page">
-  <form class="card" (submit)="onSubmit($event, email.value, password.value)">
+<div class="page">
+  <div class="card">
     <h1>Create account</h1>
-    <p class="sub">Sign up to manage your devices</p>
 
-    <label for="email">Email address</label>
-    <input #email id="email" type="email" placeholder="you@example.com" required />
+    <label>Email</label>
+    <input type="email" placeholder="Enter your email">
 
-    <label for="password">Password</label>
-    <input #password id="password" type="password"
-           placeholder="At least 6 characters" minlength="6" required />
+    <label>Password</label>
+    <input type="password" placeholder="Create a password">
 
-    <p class="sub" role="alert">{{ message() }}</p>
-    <button type="submit" class="primary">Sign up</button>
-    <p class="sub">Already have an account? <a routerLink="/login">Log in</a></p>
-  </form>
-</main>
+    <p class="error">{{ message }}</p>
+    <button class="primary" (click)="register()">Sign up</button>
+    <p class="sub"><a routerLink="/login">Back to login</a></p>
+  </div>
+</div>

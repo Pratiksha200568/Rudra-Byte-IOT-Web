@@ -1,9 +1,0 @@
-import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
-import { auth } from './firebase';
-
-export const authGuard: CanActivateFn = async () => {
-  const router = inject(Router);
-  await auth.authStateReady(); // wait for Firebase to check the login
-  return auth.currentUser ? true : router.parseUrl('/login');
-};

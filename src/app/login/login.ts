@@ -1,7 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
-import { auth, googleProvider } from '../firebase';
 
 @Component({
   selector: 'app-login',
@@ -10,30 +8,20 @@ import { auth, googleProvider } from '../firebase';
   styleUrl: './login.css'
 })
 export class Login {
-  private router = inject(Router);
-  protected readonly showPassword = signal(false);
-  protected readonly message = signal('');
+  showPassword = false;
+  message = '';
+
+  constructor(private router: Router) {}
 
   togglePassword() {
-    this.showPassword.update(v => !v);
+    this.showPassword = !this.showPassword;
   }
 
-  async onSubmit(event: Event, email: string, password: string) {
-    event.preventDefault();
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
+  login(email: string, password: string) {
+    if (email === 'admin@gmail.com' && password === '123456') {
       this.router.navigate(['/home']);
-    } catch {
-      this.message.set('Wrong email or password.');
-    }
-  }
-
-  async googleLogin() {
-    try {
-      await signInWithPopup(auth, googleProvider);
-      this.router.navigate(['/home']);
-    } catch {
-      this.message.set('Google sign-in failed. Try again.');
+    } else {
+      this.message = 'Wrong email or password';
     }
   }
 }

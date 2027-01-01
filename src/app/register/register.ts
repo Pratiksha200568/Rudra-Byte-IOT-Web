@@ -1,7 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '../firebase';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -10,16 +8,9 @@ import { auth } from '../firebase';
   styleUrl: '../login/login.css'
 })
 export class Register {
-  private router = inject(Router);
-  protected readonly message = signal('');
+  message = '';
 
-  async onSubmit(event: Event, email: string, password: string) {
-    event.preventDefault();
-    try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      this.router.navigate(['/home']);
-    } catch {
-      this.message.set('Could not register. Use a new email and at least 6 characters.');
-    }
+  register() {
+    this.message = 'Register is not connected yet';
   }
 }
